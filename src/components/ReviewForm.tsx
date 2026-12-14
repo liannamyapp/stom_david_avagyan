@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { insert } from "@/lib/rest";
 
 export default function ReviewForm() {
   const [stars, setStars] = useState(0);
@@ -14,9 +14,10 @@ export default function ReviewForm() {
     e.preventDefault();
     if (!stars) { setMsg("Ընտրեք գնահատականը (աստղերը)։"); return; }
     setSending(true);
-    const { error } = await createClient().from("reviews").insert({ author: author.trim(), body: body.trim(), stars });
+    let failed = false;
+    try { await insert("reviews", { author: author.trim(), body: body.trim(), stars }); } catch { failed = true; }
     setSending(false);
-    if (error) { setMsg("Չհաջողվեց ուղարկել։ Փորձեք կրկին։"); return; }
+    if (failed) { setMsg("Չհաջողվեց ուղարկել։ Փորձեք կրկին։"); return; }
     setStars(0); setAuthor(""); setBody("");
     setMsg("Շնորհակալություն։ Կարծիքը կհրապարակվի հաստատումից հետո։");
   }

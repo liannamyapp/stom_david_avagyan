@@ -4,7 +4,7 @@ import { KIND, WD_FULL, hhmm, niceDay, priceRange } from "@/lib/format";
 import BookingWizard from "@/components/BookingWizard";
 import ReviewForm from "@/components/ReviewForm";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function Home() {
   const { settings, services, schedule, daysOff, news, reviews } = await loadPublicData();
@@ -49,7 +49,7 @@ export default async function Home() {
             </div>
           </div>
           <div className="ph">
-            <Image src="/doctor.jpg" alt={settings.name} width={720} height={716} priority />
+            <Image src="/doctor.jpg" alt={settings.name} width={720} height={716} priority fetchPriority="high" sizes="(max-width: 820px) 92vw, 600px" quality={70} />
           </div>
         </div>
       </section>
@@ -72,7 +72,7 @@ export default async function Home() {
               <p>{s.description}</p>
               <div className="pr">{priceRange(s.price_from, s.price_to)}</div>
               <span className="note">≈ {s.duration_min} րոպե</span>
-              <a className="btn s" href={`?service=${s.id}#book`}>Հերթագրվել</a>
+              <a className="btn s" href={`?service=${s.id}#book`}>Հերթագրվել<span className="vh">․ {s.name}</span></a>
             </div>
           ))}
         </div>

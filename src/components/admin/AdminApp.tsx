@@ -48,6 +48,12 @@ export default function AdminApp({ email }: { email: string }) {
     });
   }, [sb]);
 
+  // Փոփոխությունից հետո թարմացնում ենք նաև հանրային էջը
+  const reloadAndPublish = useCallback(async () => {
+    await reload();
+    fetch("/api/revalidate", { method: "POST" }).catch(() => {});
+  }, [reload]);
+
   useEffect(() => {
     reload();
     const t = setInterval(reload, 60_000);
@@ -57,7 +63,7 @@ export default function AdminApp({ email }: { email: string }) {
   const flash = (m: string) => { setMsg(m); setTimeout(() => setMsg(""), 2500); };
   async function logout() { await sb.auth.signOut(); router.replace("/admin/login"); router.refresh(); }
 
-  const props: TabProps = { data, reload, sb, flash };
+  const props: TabProps = { data, reload: reloadAndPublish, sb, flash };
   const newCount = data.bookings.filter((b) => b.status === "new").length;
   const pendingRv = data.reviews.filter((r) => !r.approved).length;
 

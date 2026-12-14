@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { rpc } from "@/lib/rest";
 import { MONTHS, WD_SHORT, niceDay, parseDay, priceRange } from "@/lib/format";
 import { freeSlots, upcomingDays } from "@/lib/slots";
 import type { Busy, DayOff, ScheduleDay, Service, Settings } from "@/lib/types";
@@ -19,7 +19,6 @@ const ERRORS: Record<string, string> = {
 };
 
 export default function BookingWizard({ settings, services, schedule, daysOff }: Props) {
-  const sb = useMemo(() => createClient(), []);
   const days = useMemo(() => upcomingDays(settings.horizon_days), [settings.horizon_days]);
   const [busy, setBusy] = useState<Busy[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -40,10 +39,9 @@ export default function BookingWizard({ settings, services, schedule, daysOff }:
   const svc = services.find((s) => s.id === svcId) ?? null;
 
   const loadBusy = useCallback(async () => {
-    const { data } = await sb.rpc("busy_slots", { p_from: days[0], p_to: days[days.length - 1] });
-    setBusy((data ?? []) as Busy[]);
+    try { setBusy(await rpc<Busy[]>("busy_slots", { p_from: days[0], p_to: days[days.length - 1] })); } catch {}
     setLoaded(true);
-  }, [sb, days]);
+  }, [days]);
 
   useEffect(() => {
     loadBusy();
@@ -57,26 +55,31 @@ export default function BookingWizard({ settings, services, schedule, daysOff }:
     e.preventDefault();
     if (!svc || !day || !time) return;
     setSending(true); setError("");
-    const { data, error } = await sb.rpc("create_booking", {
-      p_service: svc.id, p_day: day, p_time: time, p_name: name, p_phone: phone, p_note: note,
-    });
+    let data: { code: string }[] | null = null, error: Error | null = null;
+    try {
+      data = await rpc<{ code: string }[]>("create_booking", {
+        p_service: svc.id, p_day: day, p_time: time, p_name: name, p_phone: phone, p_note: note,
+      });
+    } catch (e) { error = e as Error; }
     setSending(false);
-    if (error) {
-      const key = Object.keys(ERRORS).find((k) => error.message.includes(k));
+    if (error || !data) {
+      const message = error?.message ?? "";
+      const key = Object.keys(ERRORS).find((k) => message.includes(k));
       setError(key ? ERRORS[key] : "Չհաջողվեց գրանցել։ Փորձեք կրկին կամ զանգահարեք։");
       await loadBusy();
       if (key === "SLOT_TAKEN") { setTime(null); setStep(3); }
       return;
     }
-    const row = (data as { code: string }[])[0];
+    const row = data[0];
     setDone({ code: row.code, day, time, name });
     await loadBusy();
   }
 
   async function cancel(e: React.FormEvent) {
     e.preventDefault();
-    const { data, error } = await sb.rpc("cancel_booking", { p_code: cCode, p_phone_last4: cPhone });
-    if (error || !data) setCMsg("Այդպիսի ակտիվ ամրագրում չի գտնվել։");
+    let ok = false;
+    try { ok = await rpc<boolean>("cancel_booking", { p_code: cCode, p_phone_last4: cPhone }); } catch {}
+    if (!ok) setCMsg("Այդպիսի ակտիվ ամրագրում չի գտնվել։");
     else { setCMsg("Այցը չեղարկված է։"); setCCode(""); setCPhone(""); loadBusy(); }
   }
 

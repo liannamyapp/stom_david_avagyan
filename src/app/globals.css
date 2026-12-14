@@ -1,7 +1,7 @@
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--soft:light-dark(#f1f6f8,#161c24);--ink:light-dark(#0e1116,#eef2f5);--mute:light-dark(#56616d,#9aa6b2);--line:light-dark(#dfe6ea,#283240);--ac:#16a3c4;--acd:light-dark(#0b7f9a,#4cc6e2);--dark:#0b0d10;--ok:#1f9d55;--bad:#d64545}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--soft:light-dark(#f1f6f8,#161c24);--ink:light-dark(#0e1116,#eef2f5);--mute:light-dark(#56616d,#9aa6b2);--line:light-dark(#dfe6ea,#283240);--ac:#0b7d96;--acl:#4cc6e2;--acd:light-dark(#0b7f9a,#4cc6e2);--dark:#0b0d10;--ok:#1f9d55;--bad:#d64545}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Armenian",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-arm),var(--f-lat),system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.1;margin:0 0 .4em}h2{font-size:clamp(28px,4vw,42px);font-weight:800}
 a{color:var(--acd)}
 .w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:64px 0}
@@ -14,6 +14,7 @@ input[type=checkbox]{width:auto}
 label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
 label.inline{display:flex;gap:8px;align-items:center;color:var(--ink);margin:0}
 .note{font-size:13px;color:var(--mute)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .err{color:var(--bad);font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .scroll{overflow-x:auto}
@@ -31,7 +32,7 @@ label.inline{display:flex;gap:8px;align-items:center;color:var(--ink);margin:0}
 .hero{background:var(--dark);color:#fff;padding:0;overflow:hidden}
 .hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;min-height:560px}
 .hero h1{font-size:clamp(38px,6vw,64px);font-weight:800}
-.hero .role{color:var(--ac);font-weight:700;font-size:18px;margin-bottom:12px}
+.hero .role{color:var(--acl);font-weight:700;font-size:18px;margin-bottom:12px}
 .hero p{color:#c4cdd3;max-width:52ch;font-size:17px}
 .hero .ph{align-self:end;display:flex;align-items:flex-end}
 .hero img{width:100%;height:auto;max-height:600px;object-fit:cover;object-position:center top;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
@@ -79,7 +80,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .news{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
 .news article{border-radius:16px;padding:20px;background:var(--soft)}
 .news article.greeting{background:var(--dark);color:#fff}.news article.promo{background:color-mix(in srgb,var(--ac) 16%,var(--bg))}
-.news .k{font-size:12px;font-weight:700;color:var(--acd)}.news article.greeting .k{color:var(--ac)}
+.news .k{font-size:12px;font-weight:700;color:var(--acd)}.news article.greeting .k{color:var(--acl)}
 .news h3{font-size:19px;margin-top:6px}.news p{margin:0;white-space:pre-line}.news time{display:block;font-size:13px;opacity:.7;margin-top:10px}
 
 /* reviews */
@@ -94,7 +95,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 /* footer */
 footer{background:var(--dark);color:#cfd8de;padding:56px 0 30px}
 footer .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px}
-footer h3{color:#fff;font-size:17px}footer a{color:var(--ac)}
+footer h3{color:#fff;font-size:17px}footer a{color:var(--acl)}
 .hrs{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:15px}
 
 /* admin */
