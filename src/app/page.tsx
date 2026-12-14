@@ -32,6 +32,7 @@ export default async function Home() {
         </div>
       </nav>
 
+      <main>
       <section className="hero" id="top">
         <div className="w">
           <div style={{ padding: "40px 0" }}>
@@ -124,6 +125,8 @@ export default async function Home() {
           <ReviewForm />
         </div>
       </div></section>
+
+      </main>
 
       <footer id="contact"><div className="w">
         <div>
